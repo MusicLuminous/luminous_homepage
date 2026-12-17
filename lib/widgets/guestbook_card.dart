@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 import 'dart:html' as html;
+
+import 'package:flutter/material.dart';
 
 class GuestbookCard extends StatefulWidget {
   const GuestbookCard({super.key});
@@ -11,13 +13,14 @@ class GuestbookCard extends StatefulWidget {
 class _GuestbookCardState extends State<GuestbookCard> {
   final TextEditingController _messageController = TextEditingController();
   bool _isHovered = false;
+  late final StreamSubscription<html.StorageEvent> _storageSub;
 
   @override
   void initState() {
     super.initState();
     _loadMessage();
     // 监听 storage 变化，实现多标签页同步
-    html.window.onStorage.listen((event) {
+    _storageSub = html.window.onStorage.listen((event) {
       if (event.key == 'guestboard_text') {
         _loadMessage();
       }
@@ -26,13 +29,13 @@ class _GuestbookCardState extends State<GuestbookCard> {
 
   @override
   void dispose() {
+    _storageSub.cancel();
     _messageController.dispose();
     super.dispose();
   }
 
   void _loadMessage() {
-    final storage = html.window.localStorage;
-    final data = storage['guestboard_text'];
+    final data = html.window.localStorage['guestboard_text'];
     if (data != null && data != _messageController.text) {
       setState(() {
         _messageController.text = data;
@@ -41,8 +44,7 @@ class _GuestbookCardState extends State<GuestbookCard> {
   }
 
   void _saveMessage(String text) {
-    final storage = html.window.localStorage;
-    storage['guestboard_text'] = text;
+    html.window.localStorage['guestboard_text'] = text;
   }
 
   @override
@@ -59,7 +61,7 @@ class _GuestbookCardState extends State<GuestbookCard> {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(_isHovered ? 0.08 : 0.05),
+              color: Colors.black.withValues(alpha: _isHovered ? 0.08 : 0.05),
               blurRadius: _isHovered ? 30 : 10,
               offset: const Offset(0, 4),
             ),

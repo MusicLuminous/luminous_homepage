@@ -9,19 +9,19 @@ class Footer extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
       child: Column(
         children: [
-          Text(
+          const Text(
             '© 2026 殷灵涵 Luminous',
             style: TextStyle(
-              color: const Color(0xFF5577AD),
+              color: Color(0xFF5577AD),
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'API 感谢：pivix.mwm.moe',
+            'API 感谢：uapis.cn',
             style: TextStyle(
-              color: const Color(0xFF5577AD).withOpacity(0.7),
+              color: const Color(0xFF5577AD).withValues(alpha: 0.7),
               fontSize: 12,
             ),
           ),

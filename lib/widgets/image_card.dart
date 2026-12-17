@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'web_image.dart';
+
 class ImageCard extends StatefulWidget {
   final String imageUrl;
   final VoidCallback? onRefresh;
@@ -17,6 +19,8 @@ class ImageCard extends StatefulWidget {
 class _ImageCardState extends State<ImageCard> {
   bool _isHovered = false;
   bool _isRefreshHovered = false;
+  bool _isLoading = true;
+  bool _hasError = false;
   Offset _mousePosition = Offset.zero;
 
   @override
@@ -45,7 +49,7 @@ class _ImageCardState extends State<ImageCard> {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(_isHovered ? 0.08 : 0.05),
+              color: Colors.black.withValues(alpha: _isHovered ? 0.08 : 0.05),
               blurRadius: _isHovered ? 30 : 10,
               offset: const Offset(0, 4),
             ),
@@ -53,19 +57,48 @@ class _ImageCardState extends State<ImageCard> {
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16),
-          child: Container(
+          child: SizedBox(
             width: double.infinity,
             height: 400,
             child: Stack(
               fit: StackFit.expand,
               children: [
-                AnimatedScale(
-                  scale: _isHovered ? 1.02 : 1.0,
-                  duration: const Duration(milliseconds: 500),
-                  curve: Curves.easeOut,
-                  child: _buildImage(),
-                ),
-                if (_isHovered && !_isRefreshHovered)
+                if (!_hasError)
+                  WebImage(
+                    url: widget.imageUrl,
+                    scale: _isHovered ? 1.02 : 1.0,
+                    borderRadius: BorderRadius.circular(16),
+                    onLoad: () {
+                      if (mounted) setState(() => _isLoading = false);
+                    },
+                    onError: () {
+                      if (mounted) {
+                        setState(() {
+                          _isLoading = false;
+                          _hasError = true;
+                        });
+                      }
+                    },
+                  ),
+                if (_isLoading)
+                  Container(
+                    color: Colors.grey[200],
+                    child: const Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                  ),
+                if (_hasError)
+                  Container(
+                    color: Colors.grey[200],
+                    child: const Center(
+                      child: Icon(
+                        Icons.broken_image,
+                        size: 60,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
+                if (_isHovered && !_isRefreshHovered && !_isLoading && !_hasError)
                   Positioned(
                     left: _mousePosition.dx - 100,
                     top: _mousePosition.dy - 100,
@@ -76,9 +109,9 @@ class _ImageCardState extends State<ImageCard> {
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
                           colors: [
-                            Colors.white.withOpacity(0.6),
-                            Colors.white.withOpacity(0.3),
-                            Colors.white.withOpacity(0.1),
+                            Colors.white.withValues(alpha: 0.6),
+                            Colors.white.withValues(alpha: 0.3),
+                            Colors.white.withValues(alpha: 0.1),
                             Colors.transparent,
                           ],
                           stops: const [0.0, 0.3, 0.6, 1.0],
@@ -92,20 +125,26 @@ class _ImageCardState extends State<ImageCard> {
                   child: Material(
                     color: Colors.transparent,
                     child: InkWell(
-                      onTap: widget.onRefresh,
+                      onTap: () {
+                        setState(() {
+                          _isLoading = true;
+                          _hasError = false;
+                        });
+                        widget.onRefresh?.call();
+                      },
                       borderRadius: BorderRadius.circular(22),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 300),
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: _isRefreshHovered 
-                              ? const Color(0xFF02539A) 
-                              : Colors.white.withOpacity(0.9),
+                          color: _isRefreshHovered
+                              ? const Color(0xFF02539A)
+                              : Colors.white.withValues(alpha: 0.9),
                           borderRadius: BorderRadius.circular(22),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.15),
+                              color: Colors.black.withValues(alpha: 0.15),
                               blurRadius: 12,
                               offset: const Offset(0, 4),
                             ),
@@ -117,7 +156,9 @@ class _ImageCardState extends State<ImageCard> {
                           child: Icon(
                             Icons.refresh,
                             size: 20,
-                            color: _isRefreshHovered ? Colors.white : const Color.fromARGB(255, 85, 119, 173),
+                            color: _isRefreshHovered
+                                ? Colors.white
+                                : const Color.fromARGB(255, 85, 119, 173),
                           ),
                         ),
                       ),
@@ -129,43 +170,6 @@ class _ImageCardState extends State<ImageCard> {
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildImage() {
-    if (widget.imageUrl.isEmpty) {
-      return Container(
-        color: Colors.grey[200],
-        child: const Center(
-          child: CircularProgressIndicator(),
-        ),
-      );
-    }
-
-    return Image.network(
-      widget.imageUrl,
-      fit: BoxFit.cover,
-      loadingBuilder: (context, child, progress) {
-        if (progress == null) return child;
-        return Container(
-          color: Colors.grey[200],
-          child: Center(
-            child: CircularProgressIndicator(
-              value: progress.expectedTotalBytes != null
-                  ? progress.cumulativeBytesLoaded / progress.expectedTotalBytes!
-                  : null,
-            ),
-          ),
-        );
-      },
-      errorBuilder: (context, error, stackTrace) {
-        return Container(
-          color: Colors.grey[200],
-          child: const Center(
-            child: Icon(Icons.broken_image, size: 60, color: Colors.grey),
-          ),
-        );
-      },
     );
   }
 }

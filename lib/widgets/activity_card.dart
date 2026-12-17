@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/models.dart';
+
+import '../data.dart';
 
 class ActivityCard extends StatefulWidget {
   final List<ActivityItem> activities;
@@ -30,7 +31,7 @@ class _ActivityCardState extends State<ActivityCard> {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(_isHovered ? 0.08 : 0.05),
+              color: Colors.black.withValues(alpha: _isHovered ? 0.08 : 0.05),
               blurRadius: _isHovered ? 30 : 10,
               offset: const Offset(0, 4),
             ),
@@ -60,7 +61,8 @@ class _ActivityCardState extends State<ActivityCard> {
                 ),
               )
             else
-              ...widget.activities.map((activity) => _ActivityItemWidget(activity: activity)),
+              ...widget.activities
+                  .map((activity) => _ActivityItemWidget(activity: activity)),
           ],
         ),
       ),
@@ -108,7 +110,8 @@ class _ActivityItemWidgetState extends State<_ActivityItemWidget> {
                 boxShadow: _isHovered
                     ? [
                         BoxShadow(
-                          color: const Color(0xFF3B82F6).withOpacity(0.4),
+                          color: const Color(0xFF3B82F6)
+                              .withValues(alpha: 0.4),
                           blurRadius: 8,
                           offset: const Offset(0, 0),
                         ),

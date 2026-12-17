@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import '../models/models.dart';
+
+import '../data.dart';
 
 class ProfileCard extends StatefulWidget {
   final UserInfo userInfo;
-  final String avatarUrl;
 
   const ProfileCard({
     super.key,
     required this.userInfo,
-    required this.avatarUrl,
   });
 
   @override
@@ -33,7 +32,7 @@ class _ProfileCardState extends State<ProfileCard> {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(_isHovered ? 0.08 : 0.05),
+              color: Colors.black.withValues(alpha: _isHovered ? 0.08 : 0.05),
               blurRadius: _isHovered ? 30 : 10,
               offset: const Offset(0, 4),
             ),
@@ -58,7 +57,7 @@ class _ProfileCardState extends State<ProfileCard> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(11),
                   child: Image.network(
-                    widget.avatarUrl,
+                    widget.userInfo.avatarUrlWithFallback,
                     width: 120,
                     height: 120,
                     fit: BoxFit.cover,

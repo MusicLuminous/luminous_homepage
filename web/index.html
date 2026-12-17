@@ -24,24 +24,6 @@
   
   <script src="https://unpkg.com/sakana-widget@2.3.0/lib/sakana.min.js" defer crossorigin></script>
   
-  <script>
-    window._fetchImageUrl = async function(url) {
-      try {
-        const response = await fetch(url, {
-          method: 'GET',
-          mode: 'no-cors',
-        });
-        if (response.type === 'opaque') {
-          return url;
-        }
-        return response.url || url;
-      } catch (e) {
-        console.error('Fetch image URL error:', e);
-        return url;
-      }
-    };
-  </script>
-  
   <style>
     html, body {
       margin: 0;
@@ -189,6 +171,5 @@
       });
     })();
   </script>
-</body>
 </body>
 </html>

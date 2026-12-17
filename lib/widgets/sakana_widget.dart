@@ -29,7 +29,7 @@ class _SakanaWidgetViewState extends State<SakanaWidgetView> {
       _viewType,
       (int viewId) {
         final div = html.DivElement()
-          ..id = 'sakana-${widget.character}-${viewId}'
+          ..id = 'sakana-${widget.character}-$viewId'
           ..style.width = '${widget.size}px'
           ..style.height = '${widget.size}px';
         
@@ -46,7 +46,7 @@ class _SakanaWidgetViewState extends State<SakanaWidgetView> {
                     size: ${widget.size.toInt()},
                     autoFit: false,
                     controls: false,
-                  }).mount('#sakana-${widget.character}-${viewId}');
+                  }).mount('#sakana-${widget.character}-$viewId');
                 } else {
                   // 如果库还没加载，等待 100ms 后重试
                   setTimeout(initSakana, 100);

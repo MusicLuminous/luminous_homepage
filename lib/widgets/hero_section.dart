@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class HeroSection extends StatefulWidget {
+class HeroSection extends StatelessWidget {
   final String hitokoto;
 
   const HeroSection({
@@ -9,24 +9,17 @@ class HeroSection extends StatefulWidget {
   });
 
   @override
-  State<HeroSection> createState() => _HeroSectionState();
-}
-
-class _HeroSectionState extends State<HeroSection> {
-  @override
   Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeOut,
+    return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(40),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white.withOpacity(0.5)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.5)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
+            color: Colors.black.withValues(alpha: 0.06),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -36,7 +29,7 @@ class _HeroSectionState extends State<HeroSection> {
         child: Stack(
           children: [
             Text(
-              '"${widget.hitokoto}"',
+              '"$hitokoto"',
               style: const TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.w500,
@@ -53,7 +46,7 @@ class _HeroSectionState extends State<HeroSection> {
                 style: TextStyle(
                   fontSize: 64,
                   fontFamily: 'Georgia',
-                  color: const Color(0xFF02539A).withOpacity(0.2),
+                  color: const Color(0xFF02539A).withValues(alpha: 0.2),
                   height: 1,
                 ),
               ),
@@ -66,7 +59,7 @@ class _HeroSectionState extends State<HeroSection> {
                 style: TextStyle(
                   fontSize: 64,
                   fontFamily: 'Georgia',
-                  color: const Color(0xFF02539A).withOpacity(0.2),
+                  color: const Color(0xFF02539A).withValues(alpha: 0.2),
                   height: 1,
                 ),
               ),

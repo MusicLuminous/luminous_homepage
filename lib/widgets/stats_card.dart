@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/models.dart';
+
+import '../data.dart';
 
 class StatsCard extends StatelessWidget {
   final StatsData stats;
@@ -18,7 +19,7 @@ class StatsCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -41,17 +42,13 @@ class StatsCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildStatItem(stats.runDays, '运行天数'),
-              _buildStatItem(stats.activityCount, '动态总数'),
+              _HoverStatItem(value: stats.runDays, label: '运行天数'),
+              _HoverStatItem(value: stats.activityCount, label: '动态总数'),
             ],
           ),
         ],
       ),
     );
-  }
-
-  Widget _buildStatItem(String value, String label) {
-    return _HoverStatItem(value: value, label: label);
   }
 }
 
@@ -79,7 +76,9 @@ class _HoverStatItemState extends State<_HoverStatItem> {
         curve: Curves.easeOut,
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
         decoration: BoxDecoration(
-          color: _isHovered ? const Color(0xFFF1F5F9) : const Color(0xFFF8FAFC),
+          color: _isHovered
+              ? const Color(0xFFF1F5F9)
+              : const Color(0xFFF8FAFC),
           borderRadius: BorderRadius.circular(12),
         ),
         transform: Matrix4.translationValues(0, _isHovered ? -2 : 0, 0),
@@ -87,10 +86,10 @@ class _HoverStatItemState extends State<_HoverStatItem> {
           children: [
             Text(
               widget.value,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF02539A),
+                color: Color(0xFF02539A),
               ),
             ),
             const SizedBox(height: 4),

@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
-import '../models/models.dart';
 import 'dart:html' as html;
+
+import 'package:flutter/material.dart';
+
+import '../data.dart';
 
 class LinksCard extends StatelessWidget {
   final List<LinkItem> links;
@@ -19,7 +21,7 @@ class LinksCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -43,15 +45,13 @@ class LinksCard extends StatelessWidget {
             spacing: 16,
             runSpacing: 16,
             alignment: WrapAlignment.center,
-            children: links.map((link) => _buildLinkItem(link)).toList(),
+            children: [
+              for (final link in links) _HoverLinkItem(link: link),
+            ],
           ),
         ],
       ),
     );
-  }
-
-  Widget _buildLinkItem(LinkItem link) {
-    return _HoverLinkItem(link: link);
   }
 }
 
@@ -82,13 +82,13 @@ class _HoverLinkItemState extends State<_HoverLinkItem> {
           borderRadius: BorderRadius.circular(14),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(_isHovered ? 0.1 : 0.06),
+              color: Colors.black.withValues(alpha: _isHovered ? 0.1 : 0.06),
               blurRadius: _isHovered ? 16 : 8,
               offset: Offset(0, _isHovered ? 6 : 2),
             ),
           ],
           border: Border.all(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
           ),
         ),
         transform: Matrix4.translationValues(0, _isHovered ? -3 : 0, 0),
@@ -96,9 +96,7 @@ class _HoverLinkItemState extends State<_HoverLinkItem> {
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(14),
           child: InkWell(
-            onTap: () {
-              html.window.open(widget.link.url, '_blank');
-            },
+            onTap: () => html.window.open(widget.link.url, '_blank'),
             borderRadius: BorderRadius.circular(14),
             child: Center(
               child: AnimatedScale(
@@ -110,10 +108,10 @@ class _HoverLinkItemState extends State<_HoverLinkItem> {
                   height: 28,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) {
-                    return Icon(
+                    return const Icon(
                       Icons.link,
                       size: 28,
-                      color: const Color(0xFF64748B),
+                      color: Color(0xFF64748B),
                     );
                   },
                 ),
